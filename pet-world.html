@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Pet World – Your Neighborhood Pet Shop</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream:    #FDF6EC;
+    --warm:     #F5E6CC;
+    --orange:   #E07B39;
+    --orange-d: #B85E25;
+    --brown:    #3D2B1F;
+    --brown-l:  #7A5240;
+    --green:    #4A7C59;
+    --green-l:  #E8F2EB;
+    --text:     #2E1A0E;
+    --muted:    #7A6658;
+    --white:    #FFFFFF;
+    --radius:   16px;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(253,246,236,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(61,43,31,0.08);
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 68px;
+  }
+  .logo {
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--brown); text-decoration: none;
+  }
+  .logo-icon {
+    width: 38px; height: 38px; background: var(--orange);
+    border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--brown-l);
+    font-size: 0.9rem; font-weight: 500;
+    transition: color .2s;
+  }
+  .nav-links a:hover { color: var(--orange); }
+  .nav-cta {
+    background: var(--orange); color: var(--white);
+    border: none; padding: 0.5rem 1.3rem;
+    border-radius: 30px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; font-weight: 500; cursor: pointer;
+    transition: background .2s, transform .15s;
+  }
+  .nav-cta:hover { background: var(--orange-d); transform: scale(1.03); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; gap: 0;
+    padding: 100px 5% 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: -100px; right: -200px;
+    width: 700px; height: 700px;
+    background: radial-gradient(circle, #F5E6CC 0%, transparent 70%);
+    border-radius: 50%; pointer-events: none;
+  }
+  .hero-text { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--green-l); color: var(--green);
+    font-size: 0.8rem; font-weight: 500;
+    padding: 6px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero-badge span { width: 6px; height: 6px; background: var(--green); border-radius: 50%; }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--brown); margin-bottom: 1.2rem;
+  }
+  .hero h1 em { color: var(--orange); font-style: normal; }
+  .hero p {
+    font-size: 1.1rem; color: var(--muted); line-height: 1.75;
+    max-width: 480px; margin-bottom: 2rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--orange); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 30px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: background .2s, transform .15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--orange-d); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--brown);
+    border: 1.5px solid var(--brown-l);
+    padding: 0.85rem 2rem; border-radius: 30px;
+    text-decoration: none; font-weight: 500; font-size: 0.95rem;
+    transition: all .2s; display: inline-block;
+  }
+  .btn-outline:hover { background: var(--brown); color: var(--white); transform: translateY(-2px); }
+  .hero-stats {
+    display: flex; gap: 2.5rem; margin-top: 3rem;
+    padding-top: 2rem; border-top: 1px solid rgba(61,43,31,0.1);
+  }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--brown); }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+
+  .hero-visual {
+    position: relative; display: flex;
+    align-items: center; justify-content: center;
+  }
+  .hero-card-main {
+    background: var(--white);
+    border-radius: 24px; padding: 2rem;
+    width: 360px; box-shadow: 0 20px 60px rgba(61,43,31,0.12);
+    position: relative; z-index: 2;
+  }
+  .pet-img-placeholder {
+    width: 100%; height: 240px;
+    background: linear-gradient(135deg, #F5E6CC, #FAEBD7);
+    border-radius: 16px; margin-bottom: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 5rem; position: relative; overflow: hidden;
+  }
+  .pet-img-placeholder::after {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(circle at 70% 30%, rgba(224,123,57,0.15), transparent 60%);
+  }
+  .card-tag {
+    display: inline-block; background: var(--green-l); color: var(--green);
+    font-size: 0.75rem; font-weight: 500; padding: 4px 10px; border-radius: 10px;
+    margin-bottom: 0.6rem;
+  }
+  .card-title { font-family: 'Playfair Display', serif; font-size: 1.2rem; color: var(--brown); }
+  .card-sub { font-size: 0.85rem; color: var(--muted); margin-top: 4px; }
+
+  .floating-badge {
+    position: absolute; background: var(--white);
+    border-radius: 14px; padding: 0.7rem 1rem;
+    box-shadow: 0 8px 24px rgba(61,43,31,0.12);
+    font-size: 0.82rem; font-weight: 500; color: var(--brown);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .fb1 { top: 20px; right: 10px; animation: float 3s ease-in-out infinite; }
+  .fb2 { bottom: 40px; left: -20px; animation: float 3s ease-in-out 1.5s infinite; }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .fb-icon { font-size: 1.1rem; }
+
+  /* SECTION COMMONS */
+  section { padding: 6rem 5%; }
+  .section-label {
+    text-transform: uppercase; letter-spacing: 0.12em;
+    font-size: 0.78rem; font-weight: 500; color: var(--orange);
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 700; color: var(--brown); margin-bottom: 1rem;
+  }
+  .section-sub { font-size: 1rem; color: var(--muted); line-height: 1.7; max-width: 560px; }
+
+  /* SERVICES */
+  #services { background: var(--white); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem; margin-top: 3rem;
+  }
+  .service-card {
+    background: var(--cream); border-radius: var(--radius);
+    padding: 2rem; border: 1px solid rgba(61,43,31,0.07);
+    transition: transform .25s, box-shadow .25s;
+    cursor: default;
+  }
+  .service-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(61,43,31,0.1); }
+  .service-icon {
+    width: 54px; height: 54px; border-radius: 14px;
+    background: var(--warm); display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; margin-bottom: 1.2rem;
+  }
+  .service-card h3 { font-family: 'Playfair Display', serif; font-size: 1.15rem; color: var(--brown); margin-bottom: 0.5rem; }
+  .service-card p { font-size: 0.9rem; color: var(--muted); line-height: 1.65; }
+  .service-price {
+    margin-top: 1.2rem; font-weight: 500; color: var(--orange); font-size: 0.9rem;
+  }
+
+  /* PRODUCTS */
+  #products { background: var(--cream); }
+  .products-header { display: flex; align-items: flex-end; justify-content: space-between; margin-bottom: 2.5rem; flex-wrap: wrap; gap: 1rem; }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+  }
+  .product-card {
+    background: var(--white); border-radius: var(--radius);
+    overflow: hidden; border: 1px solid rgba(61,43,31,0.07);
+    transition: transform .25s, box-shadow .25s;
+  }
+  .product-card:hover { transform: translateY(-5px); box-shadow: 0 12px 32px rgba(61,43,31,0.1); }
+  .product-img {
+    height: 180px; background: var(--warm);
+    display: flex; align-items: center; justify-content: center; font-size: 3.5rem;
+    position: relative;
+  }
+  .product-badge-new {
+    position: absolute; top: 12px; right: 12px;
+    background: var(--orange); color: var(--white);
+    font-size: 0.68rem; font-weight: 500; padding: 3px 9px;
+    border-radius: 10px;
+  }
+  .product-info { padding: 1.1rem; }
+  .product-cat { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+  .product-name { font-family: 'Playfair Display', serif; font-size: 1rem; color: var(--brown); margin: 4px 0; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; margin-top: 0.8rem; }
+  .product-price { font-weight: 500; color: var(--brown); font-size: 1rem; }
+  .add-btn {
+    background: var(--orange); color: var(--white);
+    border: none; width: 32px; height: 32px; border-radius: 50%;
+    cursor: pointer; font-size: 1.1rem; font-weight: 300;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .2s, transform .15s;
+  }
+  .add-btn:hover { background: var(--orange-d); transform: scale(1.1); }
+
+  /* ABOUT */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-visual {
+    position: relative;
+  }
+  .about-img-main {
+    width: 100%; border-radius: 24px;
+    background: linear-gradient(135deg, var(--warm), #FAEBD7);
+    height: 420px; display: flex; align-items: center; justify-content: center;
+    font-size: 7rem;
+  }
+  .about-img-float {
+    position: absolute; bottom: -20px; right: -20px;
+    background: var(--orange); color: var(--white);
+    border-radius: 20px; padding: 1.5rem;
+    text-align: center; min-width: 140px;
+    box-shadow: 0 10px 30px rgba(224,123,57,0.35);
+  }
+  .about-img-float .big-num { font-family: 'Playfair Display', serif; font-size: 2.5rem; font-weight: 900; display: block; }
+  .about-img-float .small-text { font-size: 0.8rem; opacity: 0.9; }
+  .about-text .section-sub { max-width: 100%; margin-bottom: 1.5rem; }
+  .feature-list { list-style: none; display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem; }
+  .feature-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    font-size: 0.95rem; color: var(--muted);
+  }
+  .feature-list li::before {
+    content: '✓'; display: flex; align-items: center; justify-content: center;
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--green-l); color: var(--green);
+    font-size: 0.75rem; font-weight: 700; flex-shrink: 0; margin-top: 1px;
+  }
+
+  /* CONTACT */
+  #contact { background: var(--brown); }
+  .contact-inner {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+  #contact .section-label { color: var(--warm); }
+  #contact .section-title { color: var(--white); }
+  #contact .section-sub { color: rgba(255,255,255,0.6); }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem; }
+  .contact-item { display: flex; gap: 1rem; align-items: flex-start; }
+  .contact-icon {
+    width: 42px; height: 42px; border-radius: 12px;
+    background: rgba(255,255,255,0.1); display: flex;
+    align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item-label { font-size: 0.8rem; color: rgba(255,255,255,0.5); margin-bottom: 2px; }
+  .contact-item-val { font-size: 0.95rem; color: var(--white); font-weight: 500; }
+
+  .contact-form {
+    background: rgba(255,255,255,0.06); border-radius: 20px;
+    padding: 2rem; border: 1px solid rgba(255,255,255,0.1);
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.83rem; color: rgba(255,255,255,0.6); margin-bottom: 6px; }
+  .form-group input,
+  .form-group textarea,
+  .form-group select {
+    width: 100%; background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 10px; padding: 0.75rem 1rem;
+    color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem; outline: none; transition: border-color .2s;
+  }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group input:focus,
+  .form-group textarea:focus,
+  .form-group select:focus { border-color: var(--orange); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--brown); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    width: 100%; background: var(--orange); color: var(--white);
+    border: none; padding: 0.9rem; border-radius: 10px;
+    font-family: 'DM Sans', sans-serif; font-size: 1rem; font-weight: 500;
+    cursor: pointer; transition: background .2s, transform .15s;
+  }
+  .submit-btn:hover { background: var(--orange-d); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #261309; padding: 2rem 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  footer .logo { color: var(--cream); }
+  footer p { font-size: 0.82rem; color: rgba(253,246,236,0.4); }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { font-size: 0.82rem; color: rgba(253,246,236,0.5); text-decoration: none; transition: color .2s; }
+  .footer-links a:hover { color: var(--orange); }
+
+  /* ANIMATIONS */
+  .fade-up { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; padding-top: 120px; }
+    .hero-visual { display: none; }
+    .about-grid, .contact-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+    .nav-links { display: none; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    section { padding: 4rem 5%; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="logo">
+    <div class="logo-icon">🐾</div>
+    Pet World
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.querySelector('#contact').scrollIntoView({behavior:'smooth'})">Book Appointment</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge"><span></span> Trusted by 2,000+ pet families</div>
+    <h1>Because your <em>pet</em> deserves the very best</h1>
+    <p>Premium food, expert grooming, and heartfelt care — all under one roof. Welcome to Pet World, where tails wag and purrs echo.</p>
+    <div class="hero-btns">
+      <a href="#services" class="btn-primary">Explore Services</a>
+      <a href="#contact" class="btn-outline">Get in Touch</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">12+</div>
+        <div class="stat-label">Years of experience</div>
+      </div>
+      <div>
+        <div class="stat-num">500+</div>
+        <div class="stat-label">Products in store</div>
+      </div>
+      <div>
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Happy customers</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card-main">
+      <div class="pet-img-placeholder">🐕</div>
+      <div class="card-tag">Featured Pet of the Week</div>
+      <div class="card-title">Golden Retrievers</div>
+      <div class="card-sub">Friendly, reliable & endlessly lovable</div>
+    </div>
+    <div class="floating-badge fb1">
+      <span class="fb-icon">⭐</span>
+      <div><div style="font-size:0.72rem;color:var(--muted);">Rated</div><div>4.9 / 5.0</div></div>
+    </div>
+    <div class="floating-badge fb2">
+      <span class="fb-icon">🐾</span>
+      <div><div style="font-size:0.72rem;color:var(--muted);">New arrivals</div><div>Every week</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="fade-up">
+    <div class="section-label">What we offer</div>
+    <div class="section-title">Comprehensive care for every pet</div>
+    <div class="section-sub">From grooming and vet consultations to nutrition advice and boarding — everything your furry friend needs.</div>
+  </div>
+  <div class="services-grid">
+    <div class="service-card fade-up">
+      <div class="service-icon">✂️</div>
+      <h3>Grooming & Styling</h3>
+      <p>Professional bath, trim, nail clipping, and finishing touches that keep your pet looking and feeling fresh.</p>
+      <div class="service-price">Starting ₹499</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🩺</div>
+      <h3>Vet Consultation</h3>
+      <p>On-site veterinary checkups, vaccinations, and health assessments by certified professionals.</p>
+      <div class="service-price">Starting ₹299</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🏠</div>
+      <h3>Pet Boarding</h3>
+      <p>Safe, comfortable overnight stays for your pet while you're away — with love and supervision around the clock.</p>
+      <div class="service-price">Starting ₹799/night</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🦮</div>
+      <h3>Training Classes</h3>
+      <p>Beginner to advanced obedience training, socialization sessions, and behavioral coaching by expert trainers.</p>
+      <div class="service-price">Starting ₹999</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🐟</div>
+      <h3>Aquarium Setup</h3>
+      <p>Custom fish tank setup, stocking guidance, and ongoing maintenance for aquatic enthusiasts.</p>
+      <div class="service-price">Starting ₹1,499</div>
+    </div>
+    <div class="service-card fade-up">
+      <div class="service-icon">🚗</div>
+      <h3>Pet Taxi</h3>
+      <p>Door-to-door pickup and drop service for vet visits, grooming, or any appointment — stress-free.</p>
+      <div class="service-price">Starting ₹199</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-header fade-up">
+    <div>
+      <div class="section-label">Our Store</div>
+      <div class="section-title">Top picks for your pet</div>
+    </div>
+    <a href="#contact" class="btn-outline" style="white-space:nowrap;">Browse Full Catalogue →</a>
+  </div>
+  <div class="products-grid">
+    <div class="product-card fade-up">
+      <div class="product-img">🦴<span class="product-badge-new">Popular</span></div>
+      <div class="product-info">
+        <div class="product-cat">Dog Food</div>
+        <div class="product-name">Premium Dry Kibble</div>
+        <div class="product-footer">
+          <div class="product-price">₹1,299</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">😸</div>
+      <div class="product-info">
+        <div class="product-cat">Cat Food</div>
+        <div class="product-name">Tuna Delight Wet Food</div>
+        <div class="product-footer">
+          <div class="product-price">₹549</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">🐦<span class="product-badge-new">New</span></div>
+      <div class="product-info">
+        <div class="product-cat">Bird Accessories</div>
+        <div class="product-name">Deluxe Cage Set</div>
+        <div class="product-footer">
+          <div class="product-price">₹2,499</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+    <div class="product-card fade-up">
+      <div class="product-img">🪮</div>
+      <div class="product-info">
+        <div class="product-cat">Grooming</div>
+        <div class="product-name">Detangling Brush Set</div>
+        <div class="product-footer">
+          <div class="product-price">₹699</div>
+          <button class="add-btn">+</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-grid">
+    <div class="about-visual fade-up">
+      <div class="about-img-main">🐾</div>
+      <div class="about-img-float">
+        <span class="big-num">12+</span>
+        <span class="small-text">Years of happy<br>pet care</span>
+      </div>
+    </div>
+    <div class="about-text fade-up">
+      <div class="section-label">Our story</div>
+      <div class="section-title">Born out of love for animals</div>
+      <p class="section-sub">Pet World started as a small neighborhood shop with a big dream — to make premium pet care accessible to every family. Today we serve thousands of happy pets and their even happier humans.</p>
+      <p class="section-sub" style="margin-top:1rem;">We believe every pet deserves the same level of care and compassion we give our own. That's why we only stock products we trust and hire staff who truly love animals.</p>
+      <ul class="feature-list" style="margin-top:1.5rem;">
+        <li>All products are vet-approved and safety tested</li>
+        <li>Experienced staff with certified animal care training</li>
+        <li>A welcoming, stress-free environment for all pets</li>
+        <li>100% satisfaction guarantee on all services</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="fade-up">
+      <div class="section-label">Get in touch</div>
+      <div class="section-title">We'd love to meet your pet</div>
+      <p class="section-sub">Visit us in store or book an appointment online. Our friendly team is always happy to help.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <div>
+            <div class="contact-item-label">Address</div>
+            <div class="contact-item-val">42, MG Road, Hazratganj, Lucknow, UP 226001</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📞</div>
+          <div>
+            <div class="contact-item-label">Phone</div>
+            <div class="contact-item-val">+91 98765 43210</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🕐</div>
+          <div>
+            <div class="contact-item-label">Hours</div>
+            <div class="contact-item-val">Mon–Sat: 9 AM – 8 PM &nbsp;|&nbsp; Sun: 10 AM – 6 PM</div>
+          </div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">✉️</div>
+          <div>
+            <div class="contact-item-label">Email</div>
+            <div class="contact-item-val">hello@petworld.in</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form fade-up">
+      <div style="font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin-bottom:1.5rem;font-weight:700;">Book an Appointment</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="Raj Sharma"/>
+        </div>
+        <div class="form-group">
+          <label>Phone</label>
+          <input type="tel" placeholder="+91 00000 00000"/>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" placeholder="raj@example.com"/>
+      </div>
+      <div class="form-group">
+        <label>Service Required</label>
+        <select>
+          <option>Grooming & Styling</option>
+          <option>Vet Consultation</option>
+          <option>Pet Boarding</option>
+          <option>Training Classes</option>
+          <option>Aquarium Setup</option>
+          <option>Pet Taxi</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell us about your pet and what you need..."></textarea>
+      </div>
+      <button class="submit-btn">Send Appointment Request ↗</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="logo" style="color:var(--cream);">
+    <div class="logo-icon">🐾</div>
+    Pet World
+  </a>
+  <p>© 2025 Pet World. All rights reserved. Built by Fusion Studios.</p>
+  <div class="footer-links">
+    <a href="#services">Services</a>
+    <a href="#products">Products</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      this.textContent = '✓';
+      this.style.background = 'var(--green)';
+      setTimeout(() => { this.textContent = '+'; this.style.background = 'var(--orange)'; }, 1200);
+    });
+  });
+</script>
+</body>
+</html>
